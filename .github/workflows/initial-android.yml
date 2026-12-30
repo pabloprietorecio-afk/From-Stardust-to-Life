@@ -28,6 +28,8 @@ jobs:
           unzip -q stardust-source-0.1.1.zip -d source
           test -f source/godot/project.godot
           cp -a source/. "$GITHUB_WORKSPACE/"
+          cd "$GITHUB_WORKSPACE"
+          bash android-overlay/apply.sh
       - name: Commit reviewed source to this private repo
         id: commit
         run: |
