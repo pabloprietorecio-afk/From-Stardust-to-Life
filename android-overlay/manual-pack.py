@@ -7,7 +7,7 @@ import re, shutil, zipfile, argparse
 from frameworks.base.tools.aapt2 import Resources_pb2
 PACKAGE = "com.pabloprieto.stardusttolife"
 
-def make_manifest(raw, debug):
+def make_manifest(raw, debug, arm64_only=False):
     node = Resources_pb2.XmlNode.FromString(raw)
     root = node.element
     assert root.name == "manifest"
@@ -22,7 +22,7 @@ def make_manifest(raw, debug):
     app = next(n.element for n in root.child if n.element.name == "application")
     ext = next(a for a in app.attribute if a.name == "extractNativeLibs")
     assert ext.compiled_item.prim.boolean_value
-    ext.compiled_item.prim.boolean_value = False
+    ext.compiled_item.prim.boolean_value = debug and arm64_only
     if debug:
         label = next(a for a in app.attribute if a.name == "label")
         label.ClearField("compiled_item")
@@ -57,7 +57,7 @@ with zipfile.ZipFile(args.proto_apk) as z, zipfile.ZipFile(args.module_zip, "w",
         if args.arm64_only and n.startswith("lib/") and not n.startswith("lib/arm64-v8a/"):
             continue
         if n == "AndroidManifest.xml":
-            w.writestr("manifest/AndroidManifest.xml", make_manifest(z.read(f), args.debug))
+            w.writestr("manifest/AndroidManifest.xml", make_manifest(z.read(f), args.debug, args.arm64_only))
             continue
         elif re.fullmatch(r"classes\d*\.dex", n):
             dst = "dex/" + n
