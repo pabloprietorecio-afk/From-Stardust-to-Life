@@ -13,6 +13,7 @@ unzip -q stardust-source-0.1.1.zip -d source
 test -f source/godot/project.godot
 cp -a source/. "$root/"
 cd "$root"
+bash android-overlay/apply.sh
 bash scripts/restore-media.sh
 printf 'Verified native source restored under %s/godot\n' "$root"
 printf 'No automatic commit, push or Google Play publishing performed.\n'
