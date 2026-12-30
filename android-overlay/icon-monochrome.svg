@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+  <g stroke="white" fill="none" stroke-width="16" stroke-linecap="round">
+    <circle cx="216" cy="216" r="95"/>
+    <ellipse cx="216" cy="216" rx="136" ry="48" transform="rotate(-32 216 216)"/>
+    <path d="M216 282v-72"/>
+  </g>
+  <g fill="white">
+    <path d="M216 230c-60-6-72-38-68-61 36 2 65 19 68 61zM216 222c5-53 34-72 74-73-2 43-30 70-74 73z"/>
+    <path d="M302 113l8 23 23 8-23 8-8 23-8-23-23-8 23-8z"/>
+  </g>
+</svg>
