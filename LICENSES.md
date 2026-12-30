@@ -1,0 +1,7 @@
+# Licenses and attributions
+
+- Game code, original narrative, music, and procedural educational graphics: OsoStudio. This is a private repository; no blanket open-source license for the game is implied.
+- Godot Engine 4.8: MIT license, full text at https://godotengine.org/license and version-specific engine licence at https://github.com/godotengine/godot/blob/4.8-stable/LICENSE.txt ; third-party component copyright at https://github.com/godotengine/godot/blob/4.8-stable/COPYRIGHT.txt . Engine notices can also be retrieved using Engine.get_license_text(), Engine.get_license_info() and Engine.get_copyright_info().
+- DM Sans and Cormorant Garamond: SIL OFL 1.1. Complete OFL notices in the source archive and included in app assets.
+- Documentary observational material is credited in each film and lab atlas. The source archive includes ROADMAP.md and NEXT_CHAPTERS.md with original scientific sources, e.g. NASA/USGS, ESO/ESA/Hubble, EHT Collaboration, and Hickman-Lewis et al. (2023), doi:10.1130/G50390.1. Science images are not claimed as original OsoStudio graphics; where CC BY 4.0 applies, preserve credited creator, source, transformation and https://creativecommons.org/licenses/by/4.0/.
+- Prior to public production independently recheck the complete per-image media grant and exact credited sources, including version-specific production README notes. Current local application audit detected no advertising/analytics SDK or user network calls.
