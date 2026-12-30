@@ -14,6 +14,6 @@ The normal route is Godot's Gradle AAB export in CI. A separate local build uses
 Then `java -jar bundletool.jar build-bundle --modules=base.zip --config=bundle-config.json --output=candidate-unsigned.aab` and `java -jar bundletool.jar validate --bundle=candidate-unsigned.aab`.
 Verify manifest (package, min/target, allowBackup false, separate provider authorities, no permissions), actual ELF segment alignment, archive integrity and SHA-256 for all seven OGV movies; inspect generated APKs with 16KB zipalign.
 
-For a separate sideload-only test, `manual-pack.py proto.apk base-test.zip --debug` (optionally `--arm64-only`) uses package `com.pabloprieto.stardusttolife.debug`. Build a test AAB and create an APK set with bundletool using an ordinary **debug** key. This is not the Play upload key. No app can be promoted to Play production by this script.
+For a separate sideload-only test, `manual-pack.py proto.apk base-test.zip --debug` (optionally `--arm64-only`) uses package `com.pabloprieto.stardusttolife.debug`. For the compact ARM64-only test use a separate BundleConfig with uncompressNativeLibraries enabled=false; the manifest enables native library extraction while ELF LOAD segments retain 16KB alignment. Build a test AAB and create a universal APK set with bundletool using an ordinary **debug** key. This is not the Play upload key. No app can be promoted to Play production by this script.
 
 Official guidance: https://developer.android.com/build/building-cmdline#bundletool-build
